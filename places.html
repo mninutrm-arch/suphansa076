@@ -1,0 +1,346 @@
+
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ข้อมูลท่องเที่ยวจังหวัดประจวบคีรีขันธ์</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+.section-title {
+    text-align: center;
+    color: #087e8b;
+    margin: 35px 0 20px;
+}
+
+.place-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.place-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 3px 10px #ddd;
+}
+
+.place-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.place-info {
+    padding: 15px;
+}
+
+.place-info h3 {
+    color: #087e8b;
+}
+
+</style>
+</head>
+
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="site-name" href="index.html">เที่ยวบ้านเรา</a>
+    <nav>
+      <ul>
+        <li><a href="index.html">หน้าแรก</a></li>
+        <li><a class="active" href="places.html">ที่เที่ยว</a></li>
+        <li><a href="food.html">อาหาร</a></li>
+        <li><a href="plan.html">วางแผนเที่ยว</a></li>
+        <li><a href="travel.html">ข้อมูลการเดินทาง</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="tour-container">
+
+<h1 id="districtName">ข้อมูลจังหวัดประจวบคีรีขันธ์</h1>
+
+<h2 class="section-title">สถานที่ท่องเที่ยว</h2>
+<div id="placeList" class="place-grid"></div>
+
+<h2 class="section-title">อาหารขึ้นชื่อประจำอำเภอ</h2>
+<div id="foodList" class="place-grid"></div>
+
+</main>
+
+<footer>
+<p>น.ส.สุพรรษา โกยปฐม | เที่ยวบ้านเรา</p>
+</footer>
+
+<script>
+
+// ข้อมูลสถานที่ท่องเที่ยว
+const places = [
+{
+district:"อำเภอเมืองประจวบคีรีขันธ์",
+name:"อ่าวมะนาว",
+detail:"ชายหาดสวย น้ำทะเลใส บรรยากาศร่มรื่น",
+image:"images/aomanow.jpg"
+},
+{
+district:"อำเภอเมืองประจวบคีรีขันธ์",
+name:"เขาช่องกระจก",
+detail:"จุดชมวิวเมืองประจวบคีรีขันธ์และทะเล",
+image:"images/kaow.jpg"
+},
+{
+district:"อำเภอเมืองประจวบคีรีขันธ์",
+name:"สะพานสราญวิถี",
+detail:"สะพานริมทะเล จุดชมวิวและถ่ายภาพ",
+image:"images/sapanpla.jpg"
+},
+{
+district:"อำเภอหัวหิน",
+name:"หาดหัวหิน",
+detail:"ชายหาดยอดนิยมสำหรับพักผ่อน",
+image:"images/huahin.png"
+},
+{
+district:"อำเภอหัวหิน",
+name:"ตลาดโต้รุ่งหัวหิน",
+detail:"แหล่งรวมอาหารและของฝาก",
+image:"images/market2.jpg"
+},
+{
+district:"อำเภอปราณบุรี",
+name:"วนอุทยานปราณบุรี",
+detail:"ชมป่าชายเลนและธรรมชาติ",
+image:"images/pranburi.jpg"
+},
+{
+district:"อำเภอปราณบุรี",
+name:"ปากน้ำปราณ",
+detail:"ชมวิวทะเลและวิถีชีวิตชาวประมง",
+image:"images/paknam.jpg"
+},
+{
+district:"อำเภอสามร้อยยอด",
+name:"ถ้ำพระยานคร",
+detail:"ชมถ้ำธรรมชาติและพระที่นั่งคูหาคฤหาสน์",
+image:"images/tham.jpg"
+},
+{
+district:"อำเภอสามร้อยยอด",
+name:"หาดแหลมศาลา",
+detail:"ชายหาดสวยท่ามกลางธรรมชาติ",
+image:"images/sampraya.jpg"
+},
+{
+district:"อำเภอกุยบุรี",
+name:"อุทยานแห่งชาติกุยบุรี",
+detail:"ชมสัตว์ป่าและธรรมชาติ",
+image:"images/kuiburi.jpg"
+},
+{
+district:"อำเภอกุยบุรี",
+name:"คุยแคมป์",
+detail:"สนามหญ้าสีเขียวติดลำธารเล็ก ๆ และวิวภูเขา",
+image:"images/คุยแคมป์.jpg"
+},
+{
+district:"อำเภอทับสะแก",
+name:"วัดห้วยลึก",
+detail:"สถานที่สำหรับกราบไหว้และทำบุญ",
+image:"images/วัดห้วยลึก.jpg"
+},
+{
+district:"อำเภอทับสะแก",
+name:"หาดทับสะแก",
+detail:"ชายหาดเงียบสงบและวิวทะเลสวย",
+image:"images/tubkea.jpg"
+},
+{
+district:"อำเภอบางสะพาน",
+name:"หาดแม่รำพึง",
+detail:"ชายหาดสวยเหมาะแก่การพักผ่อน",
+image:"images/maerumpung.jpg"
+},
+{
+district:"อำเภอบางสะพาน",
+name:"อ่าวบ่อทองหลาง",
+detail:"อ่าวเล็ก ๆ น้ำทะเลสวย",
+image:"images/bothonglang.jpg"
+},
+{
+district:"อำเภอบางสะพานน้อย",
+name:"เกาะทะลุ",
+detail:"เกาะสวย น้ำทะเลใส เหมาะกับการดำน้ำ",
+image:"images/kotalu.jpg"
+},
+{
+district:"อำเภอบางสะพานน้อย",
+name:"หาดบางเบิด",
+detail:"ชายหาดธรรมชาติบรรยากาศสงบ",
+image:"images/bangberd.jpg"
+}
+];
+
+// ข้อมูลอาหารแต่ละอำเภอ
+const foods = [
+{
+district:"อำเภอเมืองประจวบคีรีขันธ์",
+name:"อาหารทะเลสด",
+detail:"อาหารทะเลสดจากชุมชนชายฝั่ง เช่น กุ้ง ปู และปลา",
+image:"images/seafood.jpg"
+},
+{
+district:"อำเภอเมืองประจวบคีรีขันธ์",
+name:"ปลาหมึกแห้ง",
+detail:"ปลาหมึกแปรรูปจากทะเล เหมาะสำหรับเป็นของฝาก",
+image:"images/squid.jpg"
+},
+{
+district:"อำเภอหัวหิน",
+name:"ข้าวเหนียวมะม่วง",
+detail:"ขนมหวานยอดนิยม ทำจากมะม่วงสุกและข้าวเหนียวมูน",
+image:"images/mango.jpg"
+},
+{
+district:"อำเภอหัวหิน",
+name:"หอยเสียบมะละกอ",
+detail:"ของกินเล่นขึ้นชื่อที่พบได้บริเวณชายหาดหัวหิน",
+image:"images/hoi.jpg"
+},
+{
+district:"อำเภอปราณบุรี",
+name:"ปลาหมึกแดดเดียว",
+detail:"ปลาหมึกสดนำมาตากแดดและนำไปปรุงอาหาร",
+image:"images/squid.jpg"
+},
+{
+district:"อำเภอปราณบุรี",
+name:"กุ้งเผา",
+detail:"กุ้งสดย่างหอม ๆ รับประทานกับน้ำจิ้มซีฟู้ด",
+image:"images/shrimp.jpg"
+},
+{
+district:"อำเภอสามร้อยยอด",
+name:"หอยนางรมสด",
+detail:"อาหารทะเลสด นิยมรับประทานกับเครื่องเคียง",
+image:"images/oyster.jpg"
+},
+{
+district:"อำเภอสามร้อยยอด",
+name:"ปลาหมึกย่าง",
+detail:"ปลาหมึกสดย่างหอม ๆ พร้อมน้ำจิ้มรสเด็ด",
+image:"images/squid2.jpg"
+},
+{
+district:"อำเภอกุยบุรี",
+name:"สับปะรด",
+detail:"ผลไม้รสหวานอมเปรี้ยว เป็นผลผลิตที่พบในพื้นที่จังหวัดประจวบคีรีขันธ์",
+image:"images/pineapple.jpg"
+},
+{
+district:"อำเภอกุยบุรี",
+name:"แกงส้มปลา",
+detail:"อาหารพื้นบ้านรสเปรี้ยวเผ็ด นิยมรับประทานกับข้าวสวย",
+image:"images/curry.jpg"
+},
+{
+district:"อำเภอทับสะแก",
+name:"มะพร้าว",
+detail:"ผลผลิตทางการเกษตรที่มีชื่อเสียงของทับสะแก",
+image:"images/coconut.jpg"
+},
+{
+district:"อำเภอทับสะแก",
+name:"แกงคั่วหอย",
+detail:"อาหารพื้นบ้านรสเข้มข้น หอมเครื่องแกง",
+image:"images/curry2.jpg"
+},
+{
+district:"อำเภอบางสะพาน",
+name:"อาหารทะเล",
+detail:"อาหารทะเลสดจากชุมชนประมงชายฝั่ง",
+image:"images/อาหารทะเล2.jpg"
+},
+{
+district:"อำเภอบางสะพาน",
+name:"ปลาทอดน้ำปลา",
+detail:"เมนูปลาทอดกรอบ ราดด้วยน้ำปลาปรุงรส",
+image:"images/fish.jpg"
+},
+{
+district:"อำเภอบางสะพานน้อย",
+name:"อาหารทะเลสด",
+detail:"กุ้ง หอย ปู ปลา จากทะเลสดใหม่",
+image:"images/อาหารทะเลสด.3.jpg"
+},
+{
+district:"อำเภอบางสะพานน้อย",
+name:"กุ้งเผา",
+detail:"กุ้งสดย่าง รับประทานคู่กับน้ำจิ้มซีฟู้ด",
+image:"images/shrimp.2.jpg"
+}
+];
+
+// รับชื่ออำเภอจากหน้าค้นหา
+const params = new URLSearchParams(window.location.search);
+const selected = params.get("district");
+
+const placeList = document.getElementById("placeList");
+const foodList = document.getElementById("foodList");
+
+if (selected) {
+
+    document.getElementById("districtName").textContent =
+        "ข้อมูลอำเภอ" + selected.replace("อำเภอ", "");
+
+    const filteredPlaces = places.filter(p =>
+        p.district === selected || p.district === "อำเภอ" + selected
+    );
+
+    const filteredFoods = foods.filter(f =>
+        f.district === selected || f.district === "อำเภอ" + selected
+    );
+
+    showItems(filteredPlaces, placeList);
+    showItems(filteredFoods, foodList);
+
+} else {
+
+    document.getElementById("districtName").textContent =
+        "ข้อมูลจังหวัดประจวบคีรีขันธ์";
+
+    showItems(places, placeList);
+    showItems(foods, foodList);
+}
+
+// แสดงข้อมูลเป็นการ์ด
+function showItems(items, container) {
+
+    if (items.length === 0) {
+        container.innerHTML = "<h3>ยังไม่มีข้อมูล</h3>";
+        return;
+    }
+
+    container.innerHTML = items.map(item => `
+        <div class="place-card">
+            <img src="${item.image}" alt="${item.name}"
+                 onerror="this.style.display='none'">
+            <div class="place-info">
+                <h3>${item.name}</h3>
+                <p>${item.detail}</p>
+            </div>
+        </div>
+    `).join("");
+}
+
+</script>
+
+</body>
+</html>
+

@@ -1,0 +1,183 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>หน้าแรก | เที่ยวบ้านเรา</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-name" href="index.html">เที่ยวบ้านเรา</a>
+
+      <nav aria-label="เมนูหลัก">
+        <ul>
+          <li><a class="active" href="index.html">หน้าแรก</a></li>
+          <li><a href="places.html">ที่เที่ยว</a></li>
+          <li><a href="food.html">อาหาร</a></li>
+          <li><a href="plan.html">วางแผนเที่ยว</a></li>
+          <li><a href="travel.html">ข้อมูลการเดินทาง</a></li>
+          <li><a href="login.html">เข้าสู่ระบบ</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+
+
+    <div class="search-box">
+      <input
+        type="text"
+        id="districtInput"
+        placeholder="เช่น หัวหิน, สามร้อยยอด, ปราณบุรี"
+        onkeydown="if(event.key === 'Enter') searchDistrict()"
+      >
+
+      <button onclick="searchDistrict()">ค้นหา</button>
+    </div>
+
+    <div id="result"></div>
+
+  </section>
+
+  <main>
+
+    <section class="hero">
+
+      <h1>เที่ยวบ้านเราในหนึ่งวัน</h1>
+
+      <p class="page-subtitle">
+        สัมผัสเสน่ห์เมืองประจวบฯ เที่ยวชมธรรมชาติ ชิมอาหารพื้นถิ่น
+      </p>
+
+      <div class="slideshow" aria-label="ภาพสถานที่ท่องเที่ยว">
+        <div class="slide-track">
+          <img src="images/sapanpla.jpg" alt="สะพานปลา">
+          <img src="images/klm.jpg" alt="สถานที่ท่องเที่ยว">
+          <img src="images/kaow.jpg" alt="เขาช่องกระจก">
+          <img src="images/aomanow.jpg" alt="อ่าวมะนาว">
+        </div>
+      </div>
+
+      <p class="hero-caption">
+        ชวนเดินตลาด ชิมอาหารพื้นถิ่น และพักชมวิวในชุมชน
+      </p>
+
+    </section>
+
+    <section class="intro">
+
+      <h2>เริ่มจากจุดที่คุณสนใจ</h2>
+
+      <p>เลือกสถานที่ที่อยากไป แล้วจัดเส้นทางให้เหมาะกับเวลาของคุณ</p>
+
+      <a class="button" href="places.html">ดูแหล่งท่องเที่ยว</a>
+
+    </section>
+
+  </main>
+
+  <footer>
+    <p>
+      น.ส.สุพรรษา โกยปฐม 67219100076 |
+      ใบงานฝึกปฏิบัติวิชาการสร้างเว็บไซต์ทางธุรกิจ
+    </p>
+  </footer>
+
+  <script>
+
+    // รายชื่ออำเภอทั้งหมด 8 อำเภอ
+    const districts = [
+      "เมืองประจวบคีรีขันธ์",
+      "หัวหิน",
+      "ปราณบุรี",
+      "สามร้อยยอด",
+      "กุยบุรี",
+      "ทับสะแก",
+      "บางสะพาน",
+      "บางสะพานน้อย"
+    ];
+
+    // ฟังก์ชันค้นหาอำเภอ
+    function searchDistrict() {
+
+      let input = document
+        .getElementById("districtInput")
+        .value.trim();
+
+      const result = document.getElementById("result");
+
+      // ตัดคำว่าอำเภอออกถ้าผู้ใช้พิมพ์มา
+      input = input.replace(/^อำเภอ/, "").trim();
+
+      // ตรวจสอบช่องว่าง
+      if (input === "") {
+        result.innerHTML =
+          "<p class='error'>กรุณากรอกชื่ออำเภอที่ต้องการค้นหา</p>";
+        return;
+      }
+
+      // ค้นหาชื่ออำเภอ
+      const found = districts.filter(district =>
+        district.includes(input)
+      );
+
+      // แสดงผลการค้นหา
+      if (found.length > 0) {
+
+        result.innerHTML = "<h3>ผลการค้นหา</h3>";
+
+        found.forEach(district => {
+
+          result.innerHTML += `
+            <div class="result-item">
+
+              <h3>อำเภอ${district}</h3>
+
+              <a class="search-link"
+                 href="places.html?district=${encodeURIComponent(district)}">
+
+                ดูสถานที่ท่องเที่ยว
+
+              </a>
+
+            </div>
+          `;
+
+        });
+
+      } else {
+
+        result.innerHTML =
+          "<p class='error'>ไม่พบอำเภอที่ค้นหา กรุณาลองใหม่</p>";
+
+      }
+
+    }
+
+  </script>
+
+</body>
+</html>
+
+
+
+
+<script>
+function searchDistrict() {
+    const district = document.getElementById("districtInput").value.trim();
+
+    if (district === "") {
+        alert("กรุณากรอกชื่ออำเภอ");
+        return;
+    }
+
+    window.location.href = "places.html?district=" + encodeURIComponent(district);
+}
+</script>
+
+
